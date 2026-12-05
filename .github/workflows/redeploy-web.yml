@@ -1,5 +1,5 @@
-# Quan es publica una versió nova, torna a compilar la web (murmur-web a Cloudflare)
-# perquè els botons de descàrrega apuntin als instal·ladors nous. La URL del deploy hook és al secret PAGES_DEPLOY_HOOK.
+# Quan es publica una versió nova, torna a compilar la web (murmur-web a Netlify)
+# perquè els botons de descàrrega apuntin als instal·ladors nous. La URL del build hook de Netlify és al secret PAGES_DEPLOY_HOOK.
 #
 # La versió es crea abans que s'hi pugin els fitxers (release.yml del repo de l'app hi afegeix el Mac,
 # Windows i Linux després), així que primer s'espera que la llista de fitxers deixi de canviar.
@@ -69,7 +69,7 @@ jobs:
           done
           echo "La llista de fitxers no s'ha aturat en 45 minuts: es publica igualment."
 
-      - name: Crida el deploy hook de Cloudflare
+      - name: Crida el build hook de Netlify
         env:
           HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
         run: |
